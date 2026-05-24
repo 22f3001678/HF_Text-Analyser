@@ -71,3 +71,14 @@ def analyze_batch(texts_raw: str):
         rows.append(f"{emoji} **{result['score']:.1%}** — {line}")
 
     return "\n\n".join(rows)
+
+#@title UI
+
+css = """
+body { font-family: 'Georgia', serif; }
+.gradio-container { max-width: 820px !important; margin: auto; }
+h1 { text-align: center; font-size: 2rem; margin-bottom: 0.25rem; }
+.subtitle { text-align: center; color: #666; margin-bottom: 1.5rem; font-style: italic; }
+footer { display: none !important; }
+"""
+
