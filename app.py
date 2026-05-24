@@ -151,7 +151,37 @@ with gr.Blocks(css=css, title="Smart Text Analyst") as demo:
                 inputs=[topic_input, topic_labels],
             )
 
-        
+        # Batch Feedback
+        with gr.TabItem("Batch Feedback Analyser"):
+            gr.Markdown(
+                "Paste multiple lines of feedback (one per line) and get a sentiment score for each. "
+                "Great for **survey responses, reviews, or student feedback** — exactly like the dataset in the notebooks!"
+            )
+            batch_input = gr.Textbox(
+                lines=8,
+                placeholder="The course content was very well structured.\nThe lectures were too fast.\nI really enjoyed the practical sessions.",
+                label="Feedback Lines (one per line, max 10)"
+            )
+            batch_btn = gr.Button("Analyse All", variant="primary")
+            batch_output = gr.Markdown(label="Results")
+
+            batch_btn.click(
+                fn=analyze_batch,
+                inputs=batch_input,
+                outputs=batch_output
+            )
+
+            gr.Examples(
+                examples=[[
+                    "The course content was very well structured and informative.\n"
+                    "The lectures were too fast and difficult to understand.\n"
+                    "I really enjoyed the practical sessions and assignments.\n"
+                    "The instructor did not explain concepts clearly.\n"
+                    "Overall the course was excellent and very helpful.\n"
+                    "The workload was heavy and deadlines were stressful."
+                ]],
+                inputs=batch_input,
+            )
 
     gr.HTML("<p style='text-align:center;color:#aaa;font-size:0.8rem;margin-top:1rem;'>"
             "Models: distilbert-base-uncased-finetuned-sst-2-english · facebook/bart-large-mnli</p>")
