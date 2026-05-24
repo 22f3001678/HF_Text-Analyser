@@ -82,3 +82,43 @@ h1 { text-align: center; font-size: 2rem; margin-bottom: 0.25rem; }
 footer { display: none !important; }
 """
 
+with gr.Blocks(css=css, title="Smart Text Analyst") as demo:
+    gr.HTML("<h1>Smart Text Analyst</h1>")
+    gr.HTML("<p class='subtitle'>Powered by DistilBERT & BART · Runs entirely on CPU</p>")
+
+    with gr.Tabs():
+
+      # Sentiment
+        with gr.TabItem("Sentiment Analysis"):
+            gr.Markdown("Classify a piece of text as **positive** or **negative** with a confidence score.")
+            with gr.Row():
+                with gr.Column():
+                    sentiment_input = gr.Textbox(
+                        lines=4,
+                        placeholder="Type or paste text here…",
+                        label="Your Text"
+                    )
+                    sentiment_btn = gr.Button("Analyse Sentiment", variant="primary")
+                with gr.Column():
+                    sentiment_output = gr.Markdown(label="Result")
+
+            sentiment_btn.click(
+                fn=analyze_sentiment,
+                inputs=sentiment_input,
+                outputs=sentiment_output
+            )
+
+            gr.Examples(
+                examples=[
+                    ["I absolutely loved the workshop — incredibly well organised!"],
+                    ["The instructions were confusing and the support was unhelpful."],
+                    ["The movie was not bad at all, I quite enjoyed it."],
+                ],
+                inputs=sentiment_input,
+            )
+
+        
+    gr.HTML("<p style='text-align:center;color:#aaa;font-size:0.8rem;margin-top:1rem;'>"
+            "Models: distilbert-base-uncased-finetuned-sst-2-english · facebook/bart-large-mnli</p>")
+
+demo.launch()
