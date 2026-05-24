@@ -116,7 +116,7 @@ with gr.Blocks(css=css, title="Smart Text Analyst") as demo:
                 ],
                 inputs=sentiment_input,
             )
-
+ 
         # Topic Classification
         with gr.TabItem("Topic Classification"):
             gr.Markdown("Detect which topic a piece of text is about, **no training needed**. Edit the topic list to fit your use case.")
