@@ -117,7 +117,42 @@ with gr.Blocks(css=css, title="Smart Text Analyst") as demo:
                 inputs=sentiment_input,
             )
 
+        # Topic Classification
+        with gr.TabItem("Topic Classification"):
+            gr.Markdown("Detect which topic a piece of text is about — **no training needed**. Edit the topic list to fit your use case.")
+            with gr.Row():
+                with gr.Column():
+                    topic_input = gr.Textbox(
+                        lines=4,
+                        placeholder="Type or paste text here…",
+                        label="Your Text"
+                    )
+                    topic_labels = gr.Textbox(
+                        value=DEFAULT_TOPICS,
+                        label="Topics (comma-separated)",
+                        lines=2
+                    )
+                    topic_btn = gr.Button("Classify Topic", variant="primary")
+                with gr.Column():
+                    topic_output = gr.Markdown(label="Result")
+
+            topic_btn.click(
+                fn=classify_topics,
+                inputs=[topic_input, topic_labels],
+                outputs=topic_output
+            )
+
+            gr.Examples(
+                examples=[
+                    ["Scientists have discovered a new exoplanet that may harbour liquid water.", DEFAULT_TOPICS],
+                    ["The central bank raised interest rates for the third consecutive quarter.", DEFAULT_TOPICS],
+                    ["The patient was prescribed a new immunotherapy treatment.", DEFAULT_TOPICS],
+                ],
+                inputs=[topic_input, topic_labels],
+            )
+
         
+
     gr.HTML("<p style='text-align:center;color:#aaa;font-size:0.8rem;margin-top:1rem;'>"
             "Models: distilbert-base-uncased-finetuned-sst-2-english · facebook/bart-large-mnli</p>")
 
