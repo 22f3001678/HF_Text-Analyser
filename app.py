@@ -68,7 +68,7 @@ def analyze_batch(texts_raw: str):
     for line in lines[:10]:   # cap at 10 to keep it snappy
         result = sentiment_pipe(line[:512])[0]
         emoji = ":D" if result["label"] == "POSITIVE" else ":("
-        rows.append(f"{emoji} **{result['score']:.1%}** — {line}")
+        rows.append(f"{emoji} **{result['score']:.1%}** - {line}")
 
     return "\n\n".join(rows)
 
@@ -119,7 +119,7 @@ with gr.Blocks(css=css, title="Smart Text Analyst") as demo:
 
         # Topic Classification
         with gr.TabItem("Topic Classification"):
-            gr.Markdown("Detect which topic a piece of text is about — **no training needed**. Edit the topic list to fit your use case.")
+            gr.Markdown("Detect which topic a piece of text is about, **no training needed**. Edit the topic list to fit your use case.")
             with gr.Row():
                 with gr.Column():
                     topic_input = gr.Textbox(
@@ -155,7 +155,7 @@ with gr.Blocks(css=css, title="Smart Text Analyst") as demo:
         with gr.TabItem("Batch Feedback Analyser"):
             gr.Markdown(
                 "Paste multiple lines of feedback (one per line) and get a sentiment score for each. "
-                "Great for **survey responses, reviews, or student feedback** — exactly like the dataset in the notebooks!"
+                "Great for **survey responses, reviews, or student feedback**, exactly like the dataset in the notebooks!"
             )
             batch_input = gr.Textbox(
                 lines=8,
