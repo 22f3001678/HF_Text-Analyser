@@ -16,3 +16,58 @@ zero_shot_pipe = pipeline(
 
 # Default topic labels users can customise
 DEFAULT_TOPICS = "technology, education, health, politics, sports, entertainment, business, science"
+
+#@title Core Functions
+
+def analyze_sentiment(text: str):
+    """Run sentiment analysis on a single piece of text."""
+    if not text.strip():
+        return "Please enter some text.", None
+
+    result = sentiment_pipe(text[:512])[0]   # capping @ 512 tokens
+    label = result["label"]
+    score = result["score"]
+
+    emoji = ":-D POSITIVE" if label == "POSITIVE" else ":-( NEGATIVE"
+    bar = "|" * int(score * 20) + "--" * (20 - int(score * 20))
+
+    output = (
+        f"**Sentiment:** {emoji}\n\n"
+        f"**Confidence:** {score:.1%}\n\n"
+        f"`[{bar}]`"
+    )
+    return output
+
+
+def classify_topics(text: str, topics_str: str):
+    """Zero-shot classify text against user-defined topic labels."""
+    if not text.strip():
+        return "Please enter some text.", None
+
+    labels = [t.strip() for t in topics_str.split(",") if t.strip()]
+    if len(labels) < 2:
+        return "Please provide at least 2 comma-separated topics.", None
+
+    result = zero_shot_pipe(text[:512], candidate_labels=labels)
+
+    lines = ["**Topic scores:**\n"]
+    for label, score in zip(result["labels"], result["scores"]):
+        bar = "|" * int(score * 20) + "--" * (20 - int(score * 20))
+        lines.append(f"**{label.capitalize()}** {score:.1%}  `[{bar}]`")
+
+    return "\n".join(lines)
+
+
+def analyze_batch(texts_raw: str):
+    """Sentiment analysis on multiple lines of text."""
+    lines = [l.strip() for l in texts_raw.strip().split("\n") if l.strip()]
+    if not lines:
+        return "Enter one sentence per line."
+
+    rows = []
+    for line in lines[:10]:   # cap at 10 to keep it snappy
+        result = sentiment_pipe(line[:512])[0]
+        emoji = ":D" if result["label"] == "POSITIVE" else ":("
+        rows.append(f"{emoji} **{result['score']:.1%}** — {line}")
+
+    return "\n\n".join(rows)
