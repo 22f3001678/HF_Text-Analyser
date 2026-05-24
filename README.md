@@ -1,13 +1,15 @@
 ---
-title: Smart Text Analyst
+title: HF-Text Sentiment-Category Analysis
+emoji: 🏆
 colorFrom: blue
 colorTo: indigo
 sdk: gradio
 sdk_version: 5.33.0
+python_version: '3.13'
 app_file: app.py
 pinned: false
 license: mit
-short_description: Sentiment analysis + zero-shot topic classification
+short_description: Assignment for Getting Started with HuggingFace Environment.
 ---
 
 # Smart Text Analyst
@@ -45,3 +47,4 @@ App opens at http://localhost:7860
 - **BART-large-MNLI** — 400M params, fine-tuned on MultiNLI for zero-shot classification
 
 Both models are downloaded automatically from HuggingFace Hub on first run.
+=======
